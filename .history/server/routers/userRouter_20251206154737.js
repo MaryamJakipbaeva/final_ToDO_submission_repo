@@ -1,0 +1,45 @@
+import { pool } from '../helpers/db.js';
+import { Router } from 'express';
+import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
+
+const router = Router();
+
+// Register endpoint
+router.post('/register', async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
+    
+    
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required' });
+    }
+
+    
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    
+    const result = await pool.query(
+      'INSERT INTO account (email, password) VALUES ($1, $2) RETURNING id, email',
+      [email, hashedPassword]
+    );
+
+    
+    return res.status(201).json({
+      id: result.rows[0].id,
+      email: result.rows[0].email
+    });
+    
+  } catch (error) {
+    // Handle duplicate email error
+    if (error.code === '23505') { // PostgreSQL unique violation
+      return res.status(409).json({ error: 'Email already exists' });
+    }
+    console.error('Registration error:', error);
+    return next(error);
+  }
+});
+
+
+
+export default router;

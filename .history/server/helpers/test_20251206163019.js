@@ -1,0 +1,15 @@
+import fs from 'fs';
+import path from 'path';
+import {pool} from './db.js';
+import { hash } from 'crypto';
+
+const __dirname = import.meta.dirname
+
+const intitializeTestDb = () => {
+  const sql = fs.readFileSync(path.resolve(__dirname,"../todo.sql"), "utf8");
+  pool.query(sql)
+}
+const insertTestUser = (email, password) => {
+  hash(password, 10, (err, hashedPassword) => {
+    
+export {intitializeTestDb}

@@ -1,0 +1,1 @@
+const emptyOrRows = (result)

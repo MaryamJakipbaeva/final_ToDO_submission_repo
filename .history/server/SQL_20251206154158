@@ -1,0 +1,10 @@
+drop table if exists task;
+
+drop table if e
+create table task (
+  id serial primary key,
+  description varchar(255)not null
+);
+
+insert into task (description) values ('Learn React');
+insert into task (description) values ('Build a Todo App');

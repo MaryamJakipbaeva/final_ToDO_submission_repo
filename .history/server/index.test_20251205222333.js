@@ -1,0 +1,13 @@
+import {expect} from 'chai'
+
+describe('GET Tasks', () =>{
+  it ('should get all tasks', async () => {
+    const res = await fetch('http://localhost:3001/')
+    const data = await res.json()
+
+    
+    expect(response.status).to.equal(200)
+    expect(data).to.be.an('array').that.is.not.empty
+    expect(data[0]).to.include.all.keys('id', 'description')
+  })
+})
